@@ -13,7 +13,7 @@ $env:ADMIN_EMAIL='admin@example.com'
 $env:ADMIN_PASSWORD='REPLACE_WITH_A_STRONG_PASSWORD'
 .\.venv\Scripts\python.exe app.py
 ```
-Open http://127.0.0.1:5000. To try without PostgreSQL, omit DATABASE_URL. Keep the same SECRET_KEY across restarts. Admin is created only if email is unused; use a fresh admin email. Register a separate customer through the UI.
+Open https://travel-madi.onrender.com/ To try without PostgreSQL, omit DATABASE_URL. Keep the same SECRET_KEY across restarts. Admin is created only if email is unused; use a fresh admin email. Register a separate customer through the UI.
 
 ## Deployment
 Upload the project files (not the zip) to a GitHub repository. Do not commit secrets or the local database. Create a PostgreSQL database and a Python web service on a host such as Render, connected to that repository. Set DATABASE_URL to the provider's database URL, SECRET_KEY to a strong random value, ADMIN_EMAIL and ADMIN_PASSWORD to your chosen credentials, COOKIE_SECURE=1 for HTTPS. Build command: `pip install -r requirements.txt`. Start command: `flask --app app init-db && gunicorn app:app`. Open the web service URL. Hosting availability and cost depend on provider. GitHub Pages cannot execute Flask; the web service hosts both frontend and backend.
